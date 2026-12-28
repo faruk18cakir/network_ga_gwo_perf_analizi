@@ -1,0 +1,43 @@
+{
+    "experiment": "multi_seed_robustness",
+    "traffic_matrix_count_per_model": 200,
+    "traffic_matrix_seeds": {
+        "uniform": 42,
+        "gravity": 10042
+    },
+    "optimizer_seed_bases": [
+        42,
+        1042,
+        2042,
+        3042,
+        4042
+    ],
+    "load_levels_gbps": [
+        10,
+        25,
+        50,
+        75,
+        100
+    ],
+    "algorithms": [
+        "ga",
+        "gwo"
+    ],
+    "population_size": 30,
+    "generations_or_iterations": 40,
+    "expected_optimizer_runs": 20000,
+    "actual_optimizer_runs": 20000,
+    "traffic_matrix_policy": "Fixed traffic matrices across optimizer seeds and load levels.",
+    "seed_policy": "For each matrix and traffic model, the same numeric optimizer seed is paired across GA and GWO. Five optimizer seed replicates are grouped by seed_index/seed_base; derived matrix-specific optimizer_seed is not used as a summary group.",
+    "candidate_path_policy": "Candidate path index 0 is exactly the NetworkX Dijkstra path; remaining candidates are shortest simple paths.",
+    "loss_and_goodput_policy": "Packet loss uses explicit configured link-loss probabilities. Goodput is undefined (NaN) for unstable M/M/1 networks because no finite-buffer overflow/drop model is included.",
+    "ga_parameters": {
+        "crossover_rate": 0.9,
+        "mutation_rate": 0.1,
+        "mutation_sigma": 0.15,
+        "elite_count": 2,
+        "tournament_size": 3
+    },
+    "gwo_parameters": {},
+    "runtime_scope": "Wall-clock time of optimizer.optimize() only; independent QoS re-evaluation is outside the timer."
+}

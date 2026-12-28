@@ -1,0 +1,37 @@
+{
+  "experiment": "corrected_load_sensitivity",
+  "traffic_matrix_count_per_model": 200,
+  "traffic_seeds": {
+    "uniform": 42,
+    "gravity": 10042
+  },
+  "load_levels_gbps": [
+    10,
+    25,
+    50,
+    75,
+    100
+  ],
+  "algorithms": [
+    "equal_split",
+    "dijkstra",
+    "ga",
+    "gwo"
+  ],
+  "population_size": 30,
+  "generations_or_iterations": 40,
+  "expected_method_evaluations": 8000,
+  "python_version": "3.11.3",
+  "runtime_scope": "Wall-clock time from method invocation until routing allocation is ready. Dijkstra path search is included; GA/GWO include their complete optimization; Equal Split includes allocation creation.",
+  "packet_loss_policy": "Packet loss is derived from explicit link loss probabilities only; queue instability is not treated as packet loss.",
+  "goodput_policy": "Goodput is NaN for unstable M/M/1 networks because the model does not include finite-buffer overflow drops.",
+  "candidate_path_policy": "Candidate path index 0 is exactly NetworkX Dijkstra's path.",
+  "ga_parameters": {
+    "crossover_rate": 0.9,
+    "mutation_rate": 0.1,
+    "mutation_sigma": 0.15,
+    "elite_count": 2,
+    "tournament_size": 3
+  },
+  "gwo_parameters": {}
+}
